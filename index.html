@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XFBARBER Academy — обучение барберов с нуля в Москве</title>
+  <meta name="description" content="Академия барберов XFBARBER: очные курсы с нуля, 80% практики на реальных моделях, инструменты выдаём, помогаем с трудоустройством. Запишись на бесплатную консультацию.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+  </script>
+  <script>
+    // intro faqat sessiyada bir marta; reduced-motion da o'chiq
+    if (!sessionStorage.getItem('xf-intro') &&
+        !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('show-intro');
+    }
+  </script>
+</head>
+<body>
+
+  <!-- ===== 3D intro ===== -->
+  <div id="intro" aria-hidden="true"><canvas id="intro-canvas"></canvas></div>
+
+  <!-- ===== Header ===== -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="#" class="logo" aria-label="XFBARBER Academy — на главную">
+        XF<span>BARBER</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Основная навигация">
+        <a href="#courses">Курсы</a>
+        <a href="#program">Программа</a>
+        <a href="#masters">Мастера</a>
+        <a href="#works">Работы</a>
+        <a href="#faq">Вопросы</a>
+        <a href="tel:+79990000000" class="nav-phone">+7 (999) 000-00-00</a>
+        <a href="#signup" class="btn btn-solid nav-cta">Записаться</a>
+      </nav>
+      <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== Hero ===== -->
+    <section class="hero">
+      <div class="hero-fade" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-content reveal">
+          <p class="eyebrow">Академия барберов · Москва</p>
+          <h1 class="hero-title">
+            Стань барбером<br>
+            <em>за 4 недели</em>
+          </h1>
+          <p class="hero-sub">
+            Очное обучение с нуля: 80% времени — практика на реальных моделях.
+            Инструменты выдаём, с трудоустройством помогаем.
+          </p>
+          <div class="hero-actions">
+            <a href="#signup" class="btn btn-solid btn-lg">Записаться на курс</a>
+            <a href="#program" class="btn btn-ghost btn-lg">Смотреть программу</a>
+          </div>
+        </div>
+        <dl class="hero-stats reveal">
+          <div><dt>340+</dt><dd>выпускников работают барберами</dd></div>
+          <div><dt>80%</dt><dd>курса — практика, не теория</dd></div>
+          <div><dt>6</dt><dd>человек в группе, не больше</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ===== Marquee ===== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Стрижка машинкой · Фейд · Работа ножницами · Оформление бороды · Бритьё опасной бритвой · Укладка · Сервис и клиент ·&nbsp;</span>
+        <span>Стрижка машинкой · Фейд · Работа ножницами · Оформление бороды · Бритьё опасной бритвой · Укладка · Сервис и клиент ·&nbsp;</span>
+      </div>
+    </div>
+
+    <!-- ===== Why us ===== -->
+    <section class="section" id="why">
+      <div class="container">
+        <p class="eyebrow reveal">Почему XFBARBER</p>
+        <h2 class="section-title reveal">Учим руками,<br>а не слайдами</h2>
+        <div class="why-grid">
+          <article class="why-card reveal">
+            <h3>Практика с первого дня</h3>
+            <p>Уже на первой неделе стрижёшь реальных моделей под контролем мастера. Моделей находим мы.</p>
+          </article>
+          <article class="why-card reveal">
+            <h3>Группы до 6 человек</h3>
+            <p>Мастер видит каждое движение твоей руки. Никаких потоков по 20 учеников.</p>
+          </article>
+          <article class="why-card reveal">
+            <h3>Инструменты выдаём</h3>
+            <p>Машинки, ножницы, бритвы — всё профессиональное и уже в классе. Покупать ничего не нужно.</p>
+          </article>
+          <article class="why-card reveal">
+            <h3>Помощь с трудоустройством</h3>
+            <p>Партнёрская сеть барбершопов в Москве. Лучших выпускников рекомендуем лично.</p>
+          </article>
+          <article class="why-card reveal">
+            <h3>Диплом установленного образца</h3>
+            <p>После экзамена — документ, который принимают барбершопы по всей России.</p>
+          </article>
+          <article class="why-card reveal">
+            <h3>Рассрочка 0%</h3>
+            <p>Дели оплату на 4 месяца без переплат и справок. Начни учиться сейчас.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Courses / pricing ===== -->
+    <section class="section section-alt" id="courses">
+      <div class="container">
+        <p class="eyebrow reveal">Курсы и цены</p>
+        <h2 class="section-title reveal">Выбери свой формат</h2>
+        <div class="courses-grid">
+          <article class="course-card reveal">
+            <h3 class="course-name">Базовый</h3>
+            <p class="course-meta">2 недели · будни, вечер</p>
+            <p class="course-price">59 000 ₽</p>
+            <ul class="course-list">
+              <li>Стрижка машинкой и базовые фейды</li>
+              <li>Оформление бороды</li>
+              <li>20 часов практики на моделях</li>
+              <li>Сертификат академии</li>
+            </ul>
+            <a href="#signup" class="btn btn-ghost">Записаться</a>
+          </article>
+          <article class="course-card course-featured reveal">
+            <p class="course-badge">Выбирают чаще всего</p>
+            <h3 class="course-name">Профи</h3>
+            <p class="course-meta">4 недели · полный день</p>
+            <p class="course-price">109 000 ₽</p>
+            <ul class="course-list">
+              <li>Всё из «Базового»</li>
+              <li>Работа ножницами и сложные фейды</li>
+              <li>Бритьё опасной бритвой</li>
+              <li>60 часов практики на моделях</li>
+              <li>Диплом + помощь с трудоустройством</li>
+            </ul>
+            <a href="#signup" class="btn btn-solid">Записаться</a>
+          </article>
+          <article class="course-card reveal">
+            <h3 class="course-name">Мастер</h3>
+            <p class="course-meta">8 недель · полный день</p>
+            <p class="course-price">169 000 ₽</p>
+            <ul class="course-list">
+              <li>Всё из «Профи»</li>
+              <li>Колористика и укладки</li>
+              <li>Сервис, чек и работа с постоянниками</li>
+              <li>Стажировка в барбершопе-партнёре</li>
+              <li>Личное наставничество основателя</li>
+            </ul>
+            <a href="#signup" class="btn btn-ghost">Записаться</a>
+          </article>
+        </div>
+        <p class="courses-note reveal">Рассрочка 0% на 4 месяца — на любой курс. Первое занятие — пробное: не понравится, вернём деньги.</p>
+      </div>
+    </section>
+
+    <!-- ===== Program timeline ===== -->
+    <section class="section" id="program">
+      <div class="container">
+        <p class="eyebrow reveal">Программа курса «Профи»</p>
+        <h2 class="section-title reveal">4 недели —<br>от машинки до кресла</h2>
+        <ol class="timeline">
+          <li class="timeline-item reveal">
+            <p class="timeline-week">Неделя 1</p>
+            <h3>Машинка и форма</h3>
+            <p>Устройство инструмента, техника снятия массы, базовые мужские стрижки. Первая модель — в четверг.</p>
+          </li>
+          <li class="timeline-item reveal">
+            <p class="timeline-week">Неделя 2</p>
+            <h3>Фейды и переходы</h3>
+            <p>Low, mid, high fade. Работа с расчёской и насадками, чистые линии, кроп и текстура.</p>
+          </li>
+          <li class="timeline-item reveal">
+            <p class="timeline-week">Неделя 3</p>
+            <h3>Ножницы, борода, бритва</h3>
+            <p>Классические техники ножницами, оформление бороды, королевское бритьё опасной бритвой с горячим полотенцем.</p>
+          </li>
+          <li class="timeline-item reveal">
+            <p class="timeline-week">Неделя 4</p>
+            <h3>Клиент и экзамен</h3>
+            <p>Полный цикл: консультация, стрижка, укладка, продажа следующего визита. Экзамен на реальных клиентах.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== Masters ===== -->
+    <section class="section section-alt" id="masters">
+      <div class="container">
+        <p class="eyebrow reveal">Наставники</p>
+        <h2 class="section-title reveal">Мастера, которые стригут каждый день</h2>
+        <div class="masters-grid">
+          <article class="master-card reveal">
+            <div class="master-photo" data-placeholder="фото: Артём"><span>А</span></div>
+            <h3>Артём Ковалёв</h3>
+            <p class="master-role">Основатель академии · 12 лет за креслом</p>
+            <p>Судья чемпионатов по барберингу, обучил 300+ мастеров. Ведёт курс «Мастер» лично.</p>
+          </article>
+          <article class="master-card reveal">
+            <div class="master-photo" data-placeholder="фото: Денис"><span>Д</span></div>
+            <h3>Денис Сафронов</h3>
+            <p class="master-role">Старший преподаватель · 9 лет опыта</p>
+            <p>Специалист по фейдам и текстурным стрижкам. Топ-барбер сети из 8 барбершопов.</p>
+          </article>
+          <article class="master-card reveal">
+            <div class="master-photo" data-placeholder="фото: Марат"><span>М</span></div>
+            <h3>Марат Юсупов</h3>
+            <p class="master-role">Преподаватель · 10 лет опыта</p>
+            <p>Классическое бритьё и работа с бородой. Учился в Лондоне, работал в Стамбуле.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Works gallery ===== -->
+    <section class="section" id="works">
+      <div class="container">
+        <p class="eyebrow reveal">Работы учеников</p>
+        <h2 class="section-title reveal">Так стригут наши выпускники</h2>
+        <div class="works-grid reveal">
+          <figure class="work" data-placeholder="фото работы"><figcaption>Mid fade</figcaption></figure>
+          <figure class="work" data-placeholder="фото работы"><figcaption>Кроп с текстурой</figcaption></figure>
+          <figure class="work" data-placeholder="фото работы"><figcaption>Борода + контур</figcaption></figure>
+          <figure class="work" data-placeholder="фото работы"><figcaption>Классика ножницами</figcaption></figure>
+          <figure class="work" data-placeholder="фото работы"><figcaption>High fade</figcaption></figure>
+          <figure class="work" data-placeholder="фото работы"><figcaption>Королевское бритьё</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Testimonials ===== -->
+    <section class="section section-alt" id="reviews">
+      <div class="container">
+        <p class="eyebrow reveal">Отзывы выпускников</p>
+        <h2 class="section-title reveal">Они уже за креслом</h2>
+        <div class="reviews-grid">
+          <blockquote class="review reveal">
+            <p>«Пришёл вообще с нуля, работал курьером. Через месяц после выпуска устроился в барбершоп на Бауманской. Сейчас записи на неделю вперёд.»</p>
+            <footer>Игорь, 24 — выпуск, февраль 2026</footer>
+          </blockquote>
+          <blockquote class="review reveal">
+            <p>«Сравнивала три школы. Здесь единственные, кто сразу показал класс и дал пострич модель на пробном занятии. Осталась и не пожалела.»</p>
+            <footer>Алина, 28 — выпуск, апрель 2026</footer>
+          </blockquote>
+          <blockquote class="review reveal">
+            <p>«Маленькая группа решает. Мастер стоял рядом и правил руку, пока фейд не стал чистым. За 4 недели набил руку так, что взяли без стажировки.»</p>
+            <footer>Тимур, 31 — выпуск, май 2026</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section" id="faq">
+      <div class="container container-narrow">
+        <p class="eyebrow reveal">Вопросы</p>
+        <h2 class="section-title reveal">Что спрашивают перед стартом</h2>
+        <div class="faq-list reveal">
+          <details class="faq-item">
+            <summary>Я никогда не стриг. Получится?</summary>
+            <p>Да. 9 из 10 наших учеников приходят с нуля. Программа построена от простого к сложному, а маленькие группы позволяют мастеру исправлять ошибки сразу.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Нужно покупать инструменты?</summary>
+            <p>Нет. На время обучения выдаём профессиональный комплект: машинки, ножницы, бритвы, расчёски. Перед выпуском поможем собрать свой набор без переплат.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Есть рассрочка?</summary>
+            <p>Да, 0% на 4 месяца на любой курс. Без банка и справок — оформляем в академии за 10 минут.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Какой документ я получу?</summary>
+            <p>После курсов «Профи» и «Мастер» — диплом установленного образца, после «Базового» — сертификат академии. Оба принимают барбершопы по всей России.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Помогаете найти работу?</summary>
+            <p>Да. У нас партнёрская сеть барбершопов в Москве — туда мы рекомендуем выпускников. 8 из 10 находят место в первый месяц после экзамена.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Сколько зарабатывает барбер?</summary>
+            <p>В Москве начинающий барбер зарабатывает от 80 000 ₽, опытный — 150 000–250 000 ₽ в месяц. Доход растёт вместе с базой постоянных клиентов.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Signup ===== -->
+    <section class="section signup" id="signup">
+      <div class="signup-fade" aria-hidden="true"></div>
+      <div class="container container-narrow">
+        <p class="eyebrow reveal">Запись</p>
+        <h2 class="section-title reveal">Приходи на бесплатное<br>пробное занятие</h2>
+        <p class="signup-sub reveal">Покажем академию, дашь модели первую стрижку под контролем мастера и поймёшь, твоё ли это. Без оплаты и обязательств.</p>
+        <form class="signup-form reveal" id="signup-form" novalidate>
+          <label class="sr-only" for="name">Имя</label>
+          <input type="text" id="name" name="name" placeholder="Имя" autocomplete="name" required>
+          <label class="sr-only" for="phone">Телефон</label>
+          <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" autocomplete="tel" required>
+          <button type="submit" class="btn btn-solid btn-lg">Записаться</button>
+        </form>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        <p class="signup-alt reveal">
+          Или напиши нам напрямую:
+          <a href="https://t.me/xfbarber" target="_blank" rel="noopener">Telegram</a> ·
+          <a href="https://wa.me/79990000000" target="_blank" rel="noopener">WhatsApp</a>
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="logo">XF<span>BARBER</span></p>
+        <p class="footer-tag">Академия барберов · Москва</p>
+      </div>
+      <address class="footer-contacts">
+        <a href="tel:+79990000000">+7 (999) 000-00-00</a>
+        <a href="mailto:hello@xfbarber.ru">hello@xfbarber.ru</a>
+        <p>Москва, ул. Примерная, 15<br>м. Курская · ежедневно 10:00–21:00</p>
+      </address>
+      <div class="footer-social">
+        <a href="https://t.me/xfbarber" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://wa.me/79990000000" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://vk.com/xfbarber" target="_blank" rel="noopener">VK</a>
+      </div>
+    </div>
+    <div class="container footer-legal">
+      <p>© 2026 XFBARBER Academy · ИП Иванов И. И. · ИНН 000000000000</p>
+      <p>Не является публичной офертой</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script type="module" src="intro.js"></script>
+</body>
+</html>
